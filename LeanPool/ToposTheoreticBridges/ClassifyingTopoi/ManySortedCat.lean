@@ -101,7 +101,7 @@ theorem imageSubobject_sigmaDesc_le_iff [HasImages E] {ι : Type*} {X : E} (A : 
 
 /-- For a monomorphism `m : A ⟶ X`, a morphism to `X¹` factors through the image of
 `A ⟶ X ⟶ X¹` when its coordinate factors through `m`. -/
-theorem imageSubobject_point_factors_iff [HasFiniteProducts E] [HasImages E] {A X : E}
+theorem imageSubobject_point_factors_iff [HasImages E] {A X : E}
     (m : A ⟶ X) [Mono m] {W : E} (a : W ⟶ ∏ᶜ fun _ : Fin 1 => X) :
     (imageSubobject (m ≫ Pi.lift fun _ : Fin 1 => 𝟙 X)).Factors a ↔
       ∃ b, b ≫ m = a ≫ Pi.π (fun _ => X) 0 := by
@@ -370,7 +370,6 @@ theorem isCoproduct_incl (n : ℕ) :
 theorem pullback_isF_le {n : ℕ} {σ : Fin n → S.sort} {s s' : S.sort} (t : Term σ s) (h : s' ≠ s)
     (Q : Subobject (M.ctx σ)) :
     (Subobject.pullback (sigmaIncl inj σ)).obj (N.interp (isF s' t.enc)) ≤ Q := by
-  have := hasInitial_of_hasCoproducts.{u} E
   obtain ⟨b, hb⟩ := (H.interp_isF_factors s' _ _).1 ((pullback_factors_iff _ _ _).1
     (Subobject.factors_self ((Subobject.pullback (sigmaIncl inj σ)).obj
       (N.interp (isF s' t.enc)))))
@@ -392,7 +391,6 @@ variables, the translation of a many-sorted formula is interpreted by the interp
 formula. -/
 theorem interp_enc {n : ℕ} {σ : Fin n → S.sort} (φ : Formula S σ) :
     (Subobject.pullback (sigmaIncl inj σ)).obj (N.interp φ.enc) = M.interp φ := by
-  have := hasInitial_of_hasCoproducts.{u} E
   have hm := H.mono
   induction φ with
   | top => exact Subobject.pullback_top _
@@ -456,7 +454,6 @@ theorem interp_enc {n : ℕ} {σ : Fin n → S.sort} (φ : Formula S σ) :
 
 /-- An encoding is a model of the typing theory. -/
 theorem isModel_typing : N.IsModel S.typing := by
-  have := hasInitial_of_hasCoproducts.{u} E
   have hI (n : ℕ) := H.isCoproduct_incl n
   rintro _ ⟨a, rfl⟩
   cases a with
@@ -897,8 +894,7 @@ noncomputable def MCatStructure.map [HasFiniteProducts E] [HasFiniteProducts E']
   relMap {_ dom} R := Over.mk (F.map (M.relMap R).hom ≫ piComparison F fun i => M.carrier (dom i))
 
 theorem sigmaIncl_map [HasFiniteProducts E] [HasFiniteProducts E'] (F : E ⥤ E')
-    [PreservesFiniteProducts F] {ι : Type*} {X : ι → E} {Y : E} (inj : ∀ i, X i ⟶ Y) {n : ℕ}
-    (σ : Fin n → ι) :
+    {ι : Type*} {X : ι → E} {Y : E} (inj : ∀ i, X i ⟶ Y) {n : ℕ} (σ : Fin n → ι) :
     (piComparison F fun i => X (σ i)) ≫ sigmaIncl (fun i => F.map (inj i)) σ =
       F.map (sigmaIncl inj σ) ≫ piComparison F fun _ => Y := by
   refine Limits.Pi.hom_ext _ _ fun i => ?_

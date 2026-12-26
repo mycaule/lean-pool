@@ -172,7 +172,7 @@ theorem mono [HasInitial C] (j : J) : Mono (p j) :=
   mono_of_cofan_isVanKampen hp.isVanKampen ⟨j⟩
 
 /-- Subobjects of the summands glue to a subobject of the coproduct. -/
-theorem exists_subobject [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J C]
+theorem exists_subobject [HasPullbacks C] [HasCoproductsOfShape J C]
     (D : ∀ j, Subobject (P j)) :
     ∃ R : Subobject Z, ∀ j, (Subobject.pullback (p j)).obj R = D j := by
   let m : (∐ fun j => (D j : C)) ⟶ Z := Sigma.desc fun j => (D j).arrow ≫ p j
@@ -209,7 +209,7 @@ theorem le_of_pullback_le [HasPullbacks C] {A B : Subobject Z}
 
 /-- Every subobject `Q` of a summand has a largest extension to the coproduct, equal to `⊤` on the
 other summands. So pulling back along the inclusion of a summand has a right adjoint. -/
-theorem exists_extension [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J C] (j : J)
+theorem exists_extension [HasPullbacks C] [HasCoproductsOfShape J C] (j : J)
     (Q : Subobject (P j)) :
     ∃ R : Subobject Z, (Subobject.pullback (p j)).obj R = Q ∧
       (∀ k, k ≠ j → (Subobject.pullback (p k)).obj R = ⊤) ∧
@@ -228,7 +228,7 @@ theorem exists_extension [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J
 
 /-- Distinct summands are disjoint: an object with morphisms to two of them that agree in the
 coproduct has no proper subobject. -/
-theorem eq_top_of_ne [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J C] {i j : J}
+theorem eq_top_of_ne [HasPullbacks C] [HasCoproductsOfShape J C] {i j : J}
     (hij : i ≠ j) {W : C} (a : W ⟶ P i) (b : W ⟶ P j) (h : a ≫ p i = b ≫ p j)
     (Q : Subobject W) : Q = ⊤ := by
   have hW := hp.of_isPullback (a ≫ p i) fun k => IsPullback.of_hasPullback (a ≫ p i) (p k)
@@ -250,7 +250,7 @@ theorem eq_top_of_ne [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J C] 
 
 /-- A subobject with morphisms to two distinct summands that agree in the coproduct lies below
 every subobject. -/
-theorem le_of_ne [HasInitial C] [HasPullbacks C] [HasCoproductsOfShape J C] {i j : J}
+theorem le_of_ne [HasPullbacks C] [HasCoproductsOfShape J C] {i j : J}
     (hij : i ≠ j) {V : C} {A : Subobject V} (a : (A : C) ⟶ P i) (b : (A : C) ⟶ P j)
     (h : a ≫ p i = b ≫ p j) (Q : Subobject V) : A ≤ Q := by
   have := hp.eq_top_of_ne hij a b h ((Subobject.pullback A.arrow).obj Q)
