@@ -33,3 +33,4 @@ public import LeanPool.FreeLimitCompletions.Steps
 public import LeanPool.FreeLimitCompletions.StrictCocones
 public import LeanPool.FreeLimitCompletions.Submission
 public import LeanPool.FreeLimitCompletions.TransfiniteStates
+public import LeanPool.FreeLimitCompletions.UnboundedSteps

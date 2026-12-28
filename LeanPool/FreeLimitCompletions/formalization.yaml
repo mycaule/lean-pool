@@ -21,6 +21,8 @@ project:
     basic family.
     A family is basic if and only if it generates the category and the category has some basic
     family; if D is small, the second condition follows from the first one.
+    For the finite limits and all the small colimits, there is a category with a basic family
+    where the number of steps needed to generate it from a small family is not bounded.
     The work started from the formalization of a course
     by A. Grothendieck; the project keeps the general mathematics, under standard names.
   authors:
@@ -64,7 +66,16 @@ sources:
     have unbounded numbers of connected components, whatever its colimits are. The proof in
     SetsNotAlgebraic.lean, for the class of all small limits, also uses a filter stable under the
     intersections of fewer than κ sets. It replaces the lift of the category of sets to a category
-    of spaces by the adjoint functor theorem and a comparison of minimal subsets.
+    of spaces by the adjoint functor theorem and a comparison of minimal subsets. The preprint also
+    states results on the numbers of steps of free completions, see UnboundedSteps.lean.
+- title: P. Crawley, R. A. Dean, Free lattices with infinite operations, Trans. Amer. Math. Soc. 92
+    (1959), 35-47
+  relationship: background
+  note: The absence of free complete lattices on three generators.
+- title: A. W. Hales, On the non-existence of free complete Boolean algebras, Fund. Math. 54 (1964),
+    45-66
+  relationship: background
+  note: The absence of free complete lattices on three generators.
 related_formalizations:
 - name: GrothendieckArchivesProofs
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/73a7d440013a82130595f48e7dcef2fef71ee6f0
@@ -76,8 +87,8 @@ related_formalizations:
     OppositePresentable, PresentedAlgebraic, Saturation, SmallCores, SmallClassRules, RulesEveryClass,
     ChainsEveryClass, BasicEveryClass, TransfiniteFunctors, SequenceStates, StrictCocones,
     ChainEquivalence, ChainStages, BasicStates, SmallClassBasic, SequenceLifts, PresentableBicolimits,
-    CellularCategories, SequenceTransformations, SequenceFunctors and BasicOfConditionG of
-    Buffalo/CategoryTheory.
+    CellularCategories, SequenceTransformations, SequenceFunctors, BasicOfConditionG and UnboundedSteps
+    of Buffalo/CategoryTheory.
 - name: Lean Pool, LocallyPresentableCategories
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/LocallyPresentableCategories
   relationship: other
@@ -99,6 +110,7 @@ status:
   - declaration: LeanPool.FreeLimitCompletions.not_isDAlgebraic_type
   - declaration: LeanPool.FreeLimitCompletions.isDBasic_iff
   - declaration: LeanPool.FreeLimitCompletions.isDBasic_iff_dGenerates
+  - declaration: LeanPool.FreeLimitCompletions.exists_isDBasic_not_satur
 automation:
   methods:
   - method: other

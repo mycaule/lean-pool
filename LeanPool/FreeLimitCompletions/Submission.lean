@@ -8,6 +8,7 @@ module
 public import LeanPool.FreeLimitCompletions.Existence
 public import LeanPool.FreeLimitCompletions.SetsNotAlgebraic
 public import LeanPool.FreeLimitCompletions.BasicIff
+public import LeanPool.FreeLimitCompletions.UnboundedSteps
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -86,3 +87,10 @@ public theorem problem_isDBasic_iff_dGenerates.{t, w} :
     ∀ {D : ShapeClass.{w, t}}, D.IsSmall → ∀ {R : Type (w + 1)} [Category.{w} R]
       [HasDLimits D R] {I : Type w} (i : I → R), IsDBasic D i ↔ DGenerates D i :=
   isDBasic_iff_dGenerates
+
+public theorem problem_exists_isDBasic_not_satur.{v} :
+    ∃ (R : Type (v + 1)) (_ : Category.{v} R) (i : ULift.{v} (Fin 4) → R),
+      IsDBasic ShapeClass.finiteLimitsColimits.{v} i ∧
+        ∀ (I' : Type v) (i' : I' → R) (α : Ordinal.{v}),
+          ∃ X, ¬ satur ShapeClass.finiteLimitsColimits.{v} i' α X :=
+  exists_isDBasic_not_satur

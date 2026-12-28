@@ -18,6 +18,8 @@ summary: Let D be a class of small types of limits and of small types of colimit
   basic family.
   A family is basic if and only if it generates the category and the category has some basic
   family; if D is small, the second condition follows from the first one.
+  For the finite limits and all the small colimits, there is a category with a basic family where
+  the number of steps needed to generate it from a small family is not bounded.
 branch: category theory
 entry_module: LeanPool.FreeLimitCompletions
 authors:
@@ -45,6 +47,7 @@ main_declarations:
 - LeanPool.FreeLimitCompletions.not_isDAlgebraic_type
 - LeanPool.FreeLimitCompletions.isDBasic_iff
 - LeanPool.FreeLimitCompletions.isDBasic_iff_dGenerates
+- LeanPool.FreeLimitCompletions.exists_isDBasic_not_satur
 main_results:
 - declaration: LeanPool.FreeLimitCompletions.exists_isFreeCompletion
   informal: Let D be a class of small types of limits and of colimits, not supposed to be small, and
@@ -103,6 +106,12 @@ main_results:
   informal: Let the class D be w-small, and let R be a category with objects in Type (w + 1), homs in
     universe w, and the limits and colimits of D. A family of objects of R indexed by a w-small set
     is basic if and only if it generates R under the limits and colimits of D.
+- declaration: LeanPool.FreeLimitCompletions.exists_isDBasic_not_satur
+  informal: For the finite limits and all the v-small colimits, there is a category R, with objects
+    in Type (v + 1) and homs in universe v, and a basic family of four objects of R, such that, for
+    every v-small family of objects of R and every ordinal of universe v, some object of R is not obtained
+    from the family in that number of steps. A step adjoins the finite limits and the v-small colimits
+    of the diagrams of objects which are already obtained, and the union is taken at the limit ordinals.
 tags:
 - free-completions
 - limits-and-colimits
