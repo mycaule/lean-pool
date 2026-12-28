@@ -10,7 +10,10 @@ public import LeanPool.FreeLimitCompletions
 public import LeanPool.FreeLimitCompletions.Algebraic
 public import LeanPool.FreeLimitCompletions.Basic
 public import LeanPool.FreeLimitCompletions.BasicGenerates
+public import LeanPool.FreeLimitCompletions.BasicIff
+public import LeanPool.FreeLimitCompletions.BasicStates
 public import LeanPool.FreeLimitCompletions.Bicolimits
+public import LeanPool.FreeLimitCompletions.ChainStages
 public import LeanPool.FreeLimitCompletions.ChosenLimits
 public import LeanPool.FreeLimitCompletions.Comma
 public import LeanPool.FreeLimitCompletions.Cores
@@ -22,7 +25,11 @@ public import LeanPool.FreeLimitCompletions.Presentation
 public import LeanPool.FreeLimitCompletions.Presheaves
 public import LeanPool.FreeLimitCompletions.Rules
 public import LeanPool.FreeLimitCompletions.Saturation
+public import LeanPool.FreeLimitCompletions.SequenceFunctors
 public import LeanPool.FreeLimitCompletions.SetsNotAlgebraic
+public import LeanPool.FreeLimitCompletions.StageInduction
 public import LeanPool.FreeLimitCompletions.Stages
 public import LeanPool.FreeLimitCompletions.Steps
+public import LeanPool.FreeLimitCompletions.StrictCocones
 public import LeanPool.FreeLimitCompletions.Submission
+public import LeanPool.FreeLimitCompletions.TransfiniteStates

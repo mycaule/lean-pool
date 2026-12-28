@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FreeLimitCompletions.Existence
 public import LeanPool.FreeLimitCompletions.SetsNotAlgebraic
+public import LeanPool.FreeLimitCompletions.BasicIff
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -74,4 +75,14 @@ public theorem problem_dGenerates_two.{w} :
 
 public theorem problem_not_isDAlgebraic_type.{w} :
     ¬ IsDAlgebraic ShapeClass.limits.{w} (Type w) :=
+  sorry
+
+public theorem problem_isDBasic_iff.{t, w} :
+    ∀ {D : ShapeClass.{w, t}} {R : Type (w + 1)} [Category.{w} R] {I : Type w} (i : I → R),
+      IsDBasic D i ↔ DGenerates D i ∧ IsDAlgebraic D R :=
+  sorry
+
+public theorem problem_isDBasic_iff_dGenerates.{t, w} :
+    ∀ {D : ShapeClass.{w, t}}, D.IsSmall → ∀ {R : Type (w + 1)} [Category.{w} R]
+      [HasDLimits D R] {I : Type w} (i : I → R), IsDBasic D i ↔ DGenerates D i :=
   sorry

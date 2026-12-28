@@ -8,6 +8,7 @@ module
 
 public import LeanPool.FreeLimitCompletions.Existence
 public import LeanPool.FreeLimitCompletions.SetsNotAlgebraic
+public import LeanPool.FreeLimitCompletions.BasicIff
 
 /-!
 # Free completions of categories under a class of limits and colimits
@@ -24,7 +25,9 @@ Main declarations: `LeanPool.FreeLimitCompletions.exists_isFreeCompletion`,
   `LeanPool.FreeLimitCompletions.isDAlgebraic_iff_hasSmallPresentation`,
   `LeanPool.FreeLimitCompletions.isDAlgebraic_iff_essentiallySmall`,
   `LeanPool.FreeLimitCompletions.dGenerates_two`,
-  `LeanPool.FreeLimitCompletions.not_isDAlgebraic_type`
+  `LeanPool.FreeLimitCompletions.not_isDAlgebraic_type`,
+  `LeanPool.FreeLimitCompletions.isDBasic_iff`,
+  `LeanPool.FreeLimitCompletions.isDBasic_iff_dGenerates`
 Tags: free-completions, limits-and-colimits, sketches, gluing
 MSC: 18A35, 18A30, 18C30, 18C35
 -/
@@ -59,7 +62,10 @@ completion of the set `I` by a small transfinite sequence of steps: make a small
 invertible, make the arrows of a small family of pairs equal, adjoin a small family of arrows. The
 category `R` is called algebraic if it has a basic family.
 
-* A basic family generates `R` under the limits and colimits of `D` (`IsDBasic.dGenerates`).
+* A basic family generates `R` under the limits and colimits of `D` (`IsDBasic.dGenerates`). A
+  family is basic if and only if it generates `R` and `R` is algebraic (`isDBasic_iff`). If `D` is
+  small and `R` has its limits and colimits, a family is basic if and only if it generates `R`
+  (`isDBasic_iff_dGenerates`).
 * The category `R` is algebraic if and only if it is a universal model of a small sketch
   (`isDAlgebraic_iff_hasSmallPresentation`). If `D` is small, this means that `R` is essentially
   small (`isDAlgebraic_iff_essentiallySmall`).
@@ -93,6 +99,15 @@ The files:
 * `LeanPool.FreeLimitCompletions.Algebraic`: the algebraic categories are the categories given by a
   small sketch.
 * `LeanPool.FreeLimitCompletions.SetsNotAlgebraic`: the category of sets.
+* `LeanPool.FreeLimitCompletions.TransfiniteStates`: the transfinite sequences and their extensions.
+* `LeanPool.FreeLimitCompletions.StrictCocones`: the strict cocones on the chains of categories.
+* `LeanPool.FreeLimitCompletions.ChainStages`: the categories over a category, and the limit stages.
+* `LeanPool.FreeLimitCompletions.BasicStates`: the basic sequences of categories over a category.
+* `LeanPool.FreeLimitCompletions.StageInduction`: the extensions of a basic sequence, and the
+  induction on the stages.
+* `LeanPool.FreeLimitCompletions.SequenceFunctors`: the lifting of transformations and functors.
+* `LeanPool.FreeLimitCompletions.BasicIff`: the basic families are the generating families of the
+  algebraic categories.
 
 References: G. M. Kelly, *Basic concepts of enriched category theory*, Chapters 5 and 6, for the
 free completions under colimits and for the sketches; A. Joyal, *Free bicomplete categories*, C. R.
